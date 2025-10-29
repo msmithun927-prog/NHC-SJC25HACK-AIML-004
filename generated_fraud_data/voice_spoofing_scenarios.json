@@ -1,0 +1,704 @@
+{
+  "scenarios": [
+    {
+      "type": "voice_spoofing",
+      "script_type": "banking_fraud",
+      "voice_type": "synthetic_voices",
+      "stress_level": "high_stress",
+      "transcript": "This is an urgent security alert. Your account will be frozen unless you verify your information now.",
+      "voice_characteristics": {
+        "pitch_range": [
+          100,
+          150
+        ],
+        "vocal_tract": "artificial",
+        "resonance": "mechanical"
+      },
+      "stress_characteristics": {
+        "pitch_variation": 0.8,
+        "speech_rate": 1.3,
+        "volume_fluctuation": 0.7,
+        "pauses": "frequent",
+        "breathing": "heavy"
+      },
+      "audio_metadata": {
+        "duration": 8.5,
+        "sample_rate": 16000,
+        "channels": 1,
+        "bit_depth": 16,
+        "frequency_analysis": {
+          "spectral_centroid": 170.1415484362917,
+          "spectral_rolloff": 173.7234226830388,
+          "zero_crossing_rate": 0.29572033577896717,
+          "mfcc_features": [
+            -8.225936943278668,
+            -2.422944448133249,
+            8.3644442109551,
+            2.8449528641572606,
+            -1.556253865909543,
+            -5.243112400011749,
+            -2.35114920179464,
+            -4.496942530065735,
+            -1.791636772181226,
+            -0.3226601874906905,
+            5.24265563725924,
+            -0.7359044743751593,
+            0.4872170028797189
+          ]
+        },
+        "prosodic_features": {
+          "pitch_mean": 139.7545333442766,
+          "pitch_std": 111.8036266754213,
+          "speech_rate": 1.3,
+          "pause_ratio": 0.18978679773819584,
+          "volume_mean": 0.5760203616120217,
+          "volume_std": 0.7
+        },
+        "voice_quality": {
+          "clarity": 0.45620365034154725,
+          "naturalness": 0.3298597013971651,
+          "stability": 0.802134997587498
+        }
+      },
+      "spoofing_indicators": [
+        "synthetic_vocal_tract",
+        "artificial_resonance",
+        "inconsistent_stress_patterns",
+        "urgency_manipulation",
+        "robotic_voice_quality"
+      ],
+      "risk_score": 1.0,
+      "generated_at": "2025-10-29T14:34:04.740376",
+      "scenario_id": "VOICE_20251029_143404",
+      "batch_id": "BATCH_20251029_143404",
+      "item_id": 1
+    },
+    {
+      "type": "voice_spoofing",
+      "script_type": "insurance_fraud",
+      "voice_type": "female_voices",
+      "stress_level": "synthetic",
+      "transcript": "This is regarding your recent claim. We need to verify your identity for security purposes.",
+      "voice_characteristics": {
+        "pitch_range": [
+          180,
+          220
+        ],
+        "vocal_tract": "medium",
+        "resonance": "mixed"
+      },
+      "stress_characteristics": {
+        "pitch_variation": 0.1,
+        "speech_rate": 1.0,
+        "volume_fluctuation": 0.1,
+        "pauses": "artificial",
+        "breathing": "none"
+      },
+      "audio_metadata": {
+        "duration": 7.5,
+        "sample_rate": 16000,
+        "channels": 1,
+        "bit_depth": 16,
+        "frequency_analysis": {
+          "spectral_centroid": 176.73508793054725,
+          "spectral_rolloff": 253.65166566021594,
+          "zero_crossing_rate": 0.107992585755527,
+          "mfcc_features": [
+            -3.4866932856678474,
+            -5.795869815206642,
+            3.5813002577736945,
+            0.2655897260203197,
+            -7.59076930419689,
+            -7.138118663023936,
+            3.157195595324856,
+            -2.254830296684678,
+            -2.447969370439007,
+            -6.01563224140226,
+            6.040919186400711,
+            -0.26900688650263405,
+            1.9265625893546066
+          ]
+        },
+        "prosodic_features": {
+          "pitch_mean": 196.14984760748507,
+          "pitch_std": 19.61498476074851,
+          "speech_rate": 1.0,
+          "pause_ratio": 0.15949546926453223,
+          "volume_mean": 0.6058711901564124,
+          "volume_std": 0.1
+        },
+        "voice_quality": {
+          "clarity": 0.878983179147949,
+          "naturalness": 0.6413935689099739,
+          "stability": 0.8026118305579011
+        }
+      },
+      "spoofing_indicators": [],
+      "risk_score": 0.3,
+      "generated_at": "2025-10-29T14:34:04.740479",
+      "scenario_id": "VOICE_20251029_143404",
+      "batch_id": "BATCH_20251029_143404",
+      "item_id": 2
+    },
+    {
+      "type": "voice_spoofing",
+      "script_type": "insurance_fraud",
+      "voice_type": "female_voices",
+      "stress_level": "high_stress",
+      "transcript": "Your insurance premium has changed. We need to update your payment method immediately.",
+      "voice_characteristics": {
+        "pitch_range": [
+          180,
+          220
+        ],
+        "vocal_tract": "medium",
+        "resonance": "mixed"
+      },
+      "stress_characteristics": {
+        "pitch_variation": 0.8,
+        "speech_rate": 1.3,
+        "volume_fluctuation": 0.7,
+        "pauses": "frequent",
+        "breathing": "heavy"
+      },
+      "audio_metadata": {
+        "duration": 6.5,
+        "sample_rate": 16000,
+        "channels": 1,
+        "bit_depth": 16,
+        "frequency_analysis": {
+          "spectral_centroid": 94.80353364808222,
+          "spectral_rolloff": 242.20425432881188,
+          "zero_crossing_rate": 0.20544758320324402,
+          "mfcc_features": [
+            3.002593576658576,
+            -4.712911949174067,
+            -8.431373878677428,
+            3.481977469615803,
+            2.0962428833877578,
+            0.41862346124084127,
+            -7.7772772676685475,
+            -3.429520802656616,
+            3.861461674728252,
+            5.912790179851907,
+            0.08990187892909951,
+            9.255885824261973,
+            7.465339459469508
+          ]
+        },
+        "prosodic_features": {
+          "pitch_mean": 211.54698866132784,
+          "pitch_std": 169.2375909290623,
+          "speech_rate": 1.3,
+          "pause_ratio": 0.2864324281928983,
+          "volume_mean": 0.3316297398517684,
+          "volume_std": 0.7
+        },
+        "voice_quality": {
+          "clarity": 0.5437811588547452,
+          "naturalness": 0.39102296306075296,
+          "stability": 0.5986741859342835
+        }
+      },
+      "spoofing_indicators": [
+        "urgency_manipulation"
+      ],
+      "risk_score": 0.6,
+      "generated_at": "2025-10-29T14:34:04.740530",
+      "scenario_id": "VOICE_20251029_143404",
+      "batch_id": "BATCH_20251029_143404",
+      "item_id": 3
+    },
+    {
+      "type": "voice_spoofing",
+      "script_type": "insurance_fraud",
+      "voice_type": "male_voices",
+      "stress_level": "synthetic",
+      "transcript": "Congratulations! Your insurance claim has been approved. We just need to verify your bank details.",
+      "voice_characteristics": {
+        "pitch_range": [
+          160,
+          200
+        ],
+        "vocal_tract": "short",
+        "resonance": "head"
+      },
+      "stress_characteristics": {
+        "pitch_variation": 0.1,
+        "speech_rate": 1.0,
+        "volume_fluctuation": 0.1,
+        "pauses": "artificial",
+        "breathing": "none"
+      },
+      "audio_metadata": {
+        "duration": 7.5,
+        "sample_rate": 16000,
+        "channels": 1,
+        "bit_depth": 16,
+        "frequency_analysis": {
+          "spectral_centroid": 178.00219726494444,
+          "spectral_rolloff": 184.31623636750479,
+          "zero_crossing_rate": 0.1690334751802673,
+          "mfcc_features": [
+            9.492777760905383,
+            7.0555638419147115,
+            6.617637302186576,
+            9.61804587695297,
+            0.1672591675843904,
+            6.303197687250975,
+            -2.5475671768234465,
+            -6.7274065984556035,
+            1.1480244783103082,
+            -3.2081647779243516,
+            -9.676044127808407,
+            -5.730983470216071,
+            9.20411538511027
+          ]
+        },
+        "prosodic_features": {
+          "pitch_mean": 192.09489670877187,
+          "pitch_std": 19.20948967087719,
+          "speech_rate": 1.0,
+          "pause_ratio": 0.10486142062061993,
+          "volume_mean": 0.7445027777591426,
+          "volume_std": 0.1
+        },
+        "voice_quality": {
+          "clarity": 0.4209072370299123,
+          "naturalness": 0.6579104767255333,
+          "stability": 0.5438252664691072
+        }
+      },
+      "spoofing_indicators": [],
+      "risk_score": 0.3,
+      "generated_at": "2025-10-29T14:34:04.740571",
+      "scenario_id": "VOICE_20251029_143404",
+      "batch_id": "BATCH_20251029_143404",
+      "item_id": 4
+    },
+    {
+      "type": "voice_spoofing",
+      "script_type": "government_fraud",
+      "voice_type": "male_voices",
+      "stress_level": "low_stress",
+      "transcript": "This is urgent - your tax refund has been flagged. We need to verify your bank account.",
+      "voice_characteristics": {
+        "pitch_range": [
+          80,
+          120
+        ],
+        "vocal_tract": "long",
+        "resonance": "chest"
+      },
+      "stress_characteristics": {
+        "pitch_variation": 0.3,
+        "speech_rate": 0.9,
+        "volume_fluctuation": 0.2,
+        "pauses": "minimal",
+        "breathing": "normal"
+      },
+      "audio_metadata": {
+        "duration": 8.5,
+        "sample_rate": 16000,
+        "channels": 1,
+        "bit_depth": 16,
+        "frequency_analysis": {
+          "spectral_centroid": 124.84899261110606,
+          "spectral_rolloff": 106.91681603747568,
+          "zero_crossing_rate": 0.16076200362223508,
+          "mfcc_features": [
+            -7.533412490679316,
+            8.242321100465034,
+            -2.727641040013471,
+            5.118044157328981,
+            1.0811074329220993,
+            5.572705391028961,
+            7.048064747575207,
+            4.949982675000133,
+            4.677577525257837,
+            7.367498768951208,
+            1.367785629652527,
+            -1.534200062470676,
+            -7.304633057626901
+          ]
+        },
+        "prosodic_features": {
+          "pitch_mean": 117.24496041560425,
+          "pitch_std": 35.17348812468128,
+          "speech_rate": 0.9,
+          "pause_ratio": 0.14690611777610177,
+          "volume_mean": 0.4927860009482177,
+          "volume_std": 0.2
+        },
+        "voice_quality": {
+          "clarity": 0.5131414558727783,
+          "naturalness": 0.31796872031948287,
+          "stability": 0.8021893969330411
+        }
+      },
+      "spoofing_indicators": [
+        "urgency_manipulation"
+      ],
+      "risk_score": 0.4,
+      "generated_at": "2025-10-29T14:34:04.740611",
+      "scenario_id": "VOICE_20251029_143404",
+      "batch_id": "BATCH_20251029_143404",
+      "item_id": 5
+    },
+    {
+      "type": "voice_spoofing",
+      "script_type": "banking_fraud",
+      "voice_type": "synthetic_voices",
+      "stress_level": "synthetic",
+      "transcript": "We've detected unauthorized access to your account. Please provide your PIN number to secure it.",
+      "voice_characteristics": {
+        "pitch_range": [
+          110,
+          170
+        ],
+        "vocal_tract": "neural",
+        "resonance": "generated"
+      },
+      "stress_characteristics": {
+        "pitch_variation": 0.1,
+        "speech_rate": 1.0,
+        "volume_fluctuation": 0.1,
+        "pauses": "artificial",
+        "breathing": "none"
+      },
+      "audio_metadata": {
+        "duration": 7.5,
+        "sample_rate": 16000,
+        "channels": 1,
+        "bit_depth": 16,
+        "frequency_analysis": {
+          "spectral_centroid": 115.88811552237635,
+          "spectral_rolloff": 85.7698477525915,
+          "zero_crossing_rate": 0.19582791071132985,
+          "mfcc_features": [
+            1.4964927414907514,
+            -8.36500755650738,
+            -5.236438119040574,
+            -4.508978429741781,
+            -4.585244671875383,
+            4.506625551414139,
+            -5.817561133060543,
+            5.376946806690803,
+            6.896467081667662,
+            -1.1032508858381096,
+            -6.908111216285226,
+            1.073652949124103,
+            2.2503450790067685
+          ]
+        },
+        "prosodic_features": {
+          "pitch_mean": 112.05897425057505,
+          "pitch_std": 11.205897425057506,
+          "speech_rate": 1.0,
+          "pause_ratio": 0.16857912474311604,
+          "volume_mean": 0.4819442966882052,
+          "volume_std": 0.1
+        },
+        "voice_quality": {
+          "clarity": 0.5241608137847534,
+          "naturalness": 0.3302682095523527,
+          "stability": 0.7406863292177732
+        }
+      },
+      "spoofing_indicators": [
+        "synthetic_vocal_tract",
+        "artificial_resonance",
+        "deepfake_characteristics"
+      ],
+      "risk_score": 1.0,
+      "generated_at": "2025-10-29T14:34:04.740649",
+      "scenario_id": "VOICE_20251029_143404",
+      "batch_id": "BATCH_20251029_143404",
+      "item_id": 6
+    },
+    {
+      "type": "voice_spoofing",
+      "script_type": "banking_fraud",
+      "voice_type": "synthetic_voices",
+      "stress_level": "synthetic",
+      "transcript": "We've detected unauthorized access to your account. Please provide your PIN number to secure it.",
+      "voice_characteristics": {
+        "pitch_range": [
+          120,
+          180
+        ],
+        "vocal_tract": "synthesized",
+        "resonance": "digital"
+      },
+      "stress_characteristics": {
+        "pitch_variation": 0.1,
+        "speech_rate": 1.0,
+        "volume_fluctuation": 0.1,
+        "pauses": "artificial",
+        "breathing": "none"
+      },
+      "audio_metadata": {
+        "duration": 7.5,
+        "sample_rate": 16000,
+        "channels": 1,
+        "bit_depth": 16,
+        "frequency_analysis": {
+          "spectral_centroid": 171.29730175416182,
+          "spectral_rolloff": 144.71977306532838,
+          "zero_crossing_rate": 0.1334187703126077,
+          "mfcc_features": [
+            2.8291803709102332,
+            -3.675637908461664,
+            -6.106527731565108,
+            0.32939536366205147,
+            3.928534878063976,
+            -0.0331559007516109,
+            -9.084946732648408,
+            5.941761906020041,
+            9.409434297865879,
+            2.6070139739317373,
+            3.038673196919701,
+            -3.0068963735628707,
+            -3.4777226527357534
+          ]
+        },
+        "prosodic_features": {
+          "pitch_mean": 174.041913343082,
+          "pitch_std": 17.4041913343082,
+          "speech_rate": 1.0,
+          "pause_ratio": 0.29851261511701555,
+          "volume_mean": 0.48375350526658095,
+          "volume_std": 0.1
+        },
+        "voice_quality": {
+          "clarity": 0.8635748743470972,
+          "naturalness": 0.30088970866321607,
+          "stability": 0.6003266361660385
+        }
+      },
+      "spoofing_indicators": [
+        "synthetic_vocal_tract",
+        "artificial_resonance"
+      ],
+      "risk_score": 0.8,
+      "generated_at": "2025-10-29T14:34:04.740688",
+      "scenario_id": "VOICE_20251029_143404",
+      "batch_id": "BATCH_20251029_143404",
+      "item_id": 7
+    },
+    {
+      "type": "voice_spoofing",
+      "script_type": "tech_support_fraud",
+      "voice_type": "male_voices",
+      "stress_level": "synthetic",
+      "transcript": "We've detected suspicious activity on your computer. We need remote access to fix it.",
+      "voice_characteristics": {
+        "pitch_range": [
+          160,
+          200
+        ],
+        "vocal_tract": "short",
+        "resonance": "head"
+      },
+      "stress_characteristics": {
+        "pitch_variation": 0.1,
+        "speech_rate": 1.0,
+        "volume_fluctuation": 0.1,
+        "pauses": "artificial",
+        "breathing": "none"
+      },
+      "audio_metadata": {
+        "duration": 7.0,
+        "sample_rate": 16000,
+        "channels": 1,
+        "bit_depth": 16,
+        "frequency_analysis": {
+          "spectral_centroid": 174.70049318851957,
+          "spectral_rolloff": 215.44090445445988,
+          "zero_crossing_rate": 0.10484745950687593,
+          "mfcc_features": [
+            -3.947138210446557,
+            9.283478339771783,
+            3.116042814718991,
+            1.2295782735400351,
+            9.257271064311269,
+            -2.5892211039465067,
+            7.710241463311657,
+            0.8675335484206048,
+            -5.485956803552494,
+            -2.5439364489967815,
+            0.8788360684053949,
+            -0.2625340790808153,
+            6.361087649743823
+          ]
+        },
+        "prosodic_features": {
+          "pitch_mean": 174.29645768296078,
+          "pitch_std": 17.42964576829608,
+          "speech_rate": 1.0,
+          "pause_ratio": 0.2853552937826017,
+          "volume_mean": 0.5296033616985798,
+          "volume_std": 0.1
+        },
+        "voice_quality": {
+          "clarity": 0.46260275578548027,
+          "naturalness": 0.6206041435947443,
+          "stability": 0.7239286893482448
+        }
+      },
+      "spoofing_indicators": [],
+      "risk_score": 0.3,
+      "generated_at": "2025-10-29T14:34:04.740731",
+      "scenario_id": "VOICE_20251029_143404",
+      "batch_id": "BATCH_20251029_143404",
+      "item_id": 8
+    },
+    {
+      "type": "voice_spoofing",
+      "script_type": "banking_fraud",
+      "voice_type": "male_voices",
+      "stress_level": "high_stress",
+      "transcript": "Hello, this is your bank calling about suspicious activity on your account. We need to verify your identity immediately.",
+      "voice_characteristics": {
+        "pitch_range": [
+          120,
+          160
+        ],
+        "vocal_tract": "medium",
+        "resonance": "mixed"
+      },
+      "stress_characteristics": {
+        "pitch_variation": 0.8,
+        "speech_rate": 1.3,
+        "volume_fluctuation": 0.7,
+        "pauses": "frequent",
+        "breathing": "heavy"
+      },
+      "audio_metadata": {
+        "duration": 9.5,
+        "sample_rate": 16000,
+        "channels": 1,
+        "bit_depth": 16,
+        "frequency_analysis": {
+          "spectral_centroid": 207.99347670859757,
+          "spectral_rolloff": 162.05924601398485,
+          "zero_crossing_rate": 0.23350473145700898,
+          "mfcc_features": [
+            -9.437397051438703,
+            4.886632332505858,
+            -8.394180523935532,
+            5.847117110806481,
+            -0.4035485853848453,
+            -0.4037677587202744,
+            -2.375510934622369,
+            -4.954480004687989,
+            3.71405783861036,
+            9.061945425490919,
+            -9.027501008731525,
+            9.111594642459526,
+            -4.542497390621325
+          ]
+        },
+        "prosodic_features": {
+          "pitch_mean": 153.18587284550335,
+          "pitch_std": 122.54869827640269,
+          "speech_rate": 1.3,
+          "pause_ratio": 0.2637769922846205,
+          "volume_mean": 0.7581922615207977,
+          "volume_std": 0.7
+        },
+        "voice_quality": {
+          "clarity": 0.608746413251292,
+          "naturalness": 0.5365656877204142,
+          "stability": 0.742753249890493
+        }
+      },
+      "spoofing_indicators": [
+        "urgency_manipulation"
+      ],
+      "risk_score": 0.6,
+      "generated_at": "2025-10-29T14:34:04.740763",
+      "scenario_id": "VOICE_20251029_143404",
+      "batch_id": "BATCH_20251029_143404",
+      "item_id": 9
+    },
+    {
+      "type": "voice_spoofing",
+      "script_type": "tech_support_fraud",
+      "voice_type": "synthetic_voices",
+      "stress_level": "high_stress",
+      "transcript": "Your Windows system is compromised. Please install our security software immediately.",
+      "voice_characteristics": {
+        "pitch_range": [
+          120,
+          180
+        ],
+        "vocal_tract": "synthesized",
+        "resonance": "digital"
+      },
+      "stress_characteristics": {
+        "pitch_variation": 0.8,
+        "speech_rate": 1.3,
+        "volume_fluctuation": 0.7,
+        "pauses": "frequent",
+        "breathing": "heavy"
+      },
+      "audio_metadata": {
+        "duration": 5.5,
+        "sample_rate": 16000,
+        "channels": 1,
+        "bit_depth": 16,
+        "frequency_analysis": {
+          "spectral_centroid": 209.60421223396145,
+          "spectral_rolloff": 171.37008456992578,
+          "zero_crossing_rate": 0.26846854393946973,
+          "mfcc_features": [
+            -6.572658289726956,
+            9.445132614623944,
+            -4.284777501561463,
+            -1.8600733541488843,
+            0.5734688306867319,
+            8.276645782382001,
+            -4.040774339339488,
+            -8.425058886116972,
+            -3.3964758642717747,
+            2.987310929340124,
+            -6.760599414071226,
+            6.391823621071207,
+            3.4460311918324216
+          ]
+        },
+        "prosodic_features": {
+          "pitch_mean": 161.55912888240792,
+          "pitch_std": 129.24730310592633,
+          "speech_rate": 1.3,
+          "pause_ratio": 0.2864557856016291,
+          "volume_mean": 0.4761125960961749,
+          "volume_std": 0.7
+        },
+        "voice_quality": {
+          "clarity": 0.8907279552453937,
+          "naturalness": 0.578499949551763,
+          "stability": 0.7063103124544926
+        }
+      },
+      "spoofing_indicators": [
+        "synthetic_vocal_tract",
+        "artificial_resonance",
+        "urgency_manipulation"
+      ],
+      "risk_score": 1.0,
+      "generated_at": "2025-10-29T14:34:04.740810",
+      "scenario_id": "VOICE_20251029_143404",
+      "batch_id": "BATCH_20251029_143404",
+      "item_id": 10
+    }
+  ],
+  "metadata": {
+    "scenario_type": "voice_spoofing",
+    "count": 10,
+    "generated_at": "2025-10-29T14:34:04.740845",
+    "version": "1.0",
+    "generator": "VOXCRYPT_Generative_AI_Interface"
+  }
+}

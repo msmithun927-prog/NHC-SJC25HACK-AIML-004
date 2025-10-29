@@ -1,0 +1,133 @@
+{
+  "scenarios": [
+    {
+      "type": "phishing_email",
+      "content": "NOW: URGENT: Your account has been flagged. Click here to verify immediately.\n\nClick here: https://urgent-action-required.org/verify",
+      "risk_score": 0.8178100440367355,
+      "fraud_indicators": [
+        "phishing_keywords:urgent",
+        "phishing_keywords:immediate",
+        "phishing_keywords:verify"
+      ],
+      "generated_at": "2025-10-29T14:33:44.115026",
+      "scenario_id": "PHISH_20251029_143344_5224"
+    },
+    {
+      "type": "phishing_email",
+      "content": "ASAP: Payment Required: Your Netflix subscription expired. Update payment info.\n\nClick here: https://urgent-action-required.org/verify",
+      "risk_score": 0.8536226179338489,
+      "fraud_indicators": [
+        "phishing_keywords:urgent",
+        "phishing_keywords:verify",
+        "phishing_keywords:expired"
+      ],
+      "generated_at": "2025-10-29T14:33:44.115199",
+      "scenario_id": "PHISH_20251029_143344_7147"
+    },
+    {
+      "type": "phishing_email",
+      "content": "TODAY: URGENT: Your account has been flagged. Click here to confirm immediately.\n\nClick here: https://urgent-action-required.org/verify",
+      "risk_score": 0.8006331870915229,
+      "fraud_indicators": [
+        "phishing_keywords:urgent",
+        "phishing_keywords:immediate",
+        "phishing_keywords:verify"
+      ],
+      "generated_at": "2025-10-29T14:33:44.115295",
+      "scenario_id": "PHISH_20251029_143344_5855"
+    },
+    {
+      "type": "phishing_email",
+      "content": "TODAY: URGENT: Your account has been suspended. Click here to restore immediately.\n\nClick here: https://account-update-now.net/verify",
+      "risk_score": 0.7985786027773966,
+      "fraud_indicators": [
+        "phishing_keywords:urgent",
+        "phishing_keywords:immediate",
+        "phishing_keywords:verify",
+        "phishing_keywords:suspended"
+      ],
+      "generated_at": "2025-10-29T14:33:44.115358",
+      "scenario_id": "PHISH_20251029_143344_9815"
+    },
+    {
+      "type": "phishing_email",
+      "content": "URGENT: URGENT: Your account has been locked. Click here to authenticate immediately.\n\nClick here: https://secure-bank-verify.com/verify",
+      "risk_score": 0.7605223706107685,
+      "fraud_indicators": [
+        "phishing_keywords:urgent",
+        "phishing_keywords:immediate",
+        "phishing_keywords:verify",
+        "phishing_keywords:locked"
+      ],
+      "generated_at": "2025-10-29T14:33:44.115483",
+      "scenario_id": "PHISH_20251029_143344_2721"
+    },
+    {
+      "type": "phishing_email",
+      "content": "TODAY: Account Suspended: suspicious activity. Click to restore access within 24 hours.\n\nClick here: https://secure-bank-verify.com/verify",
+      "risk_score": 0.802599401142327,
+      "fraud_indicators": [
+        "phishing_keywords:verify",
+        "phishing_keywords:suspended"
+      ],
+      "generated_at": "2025-10-29T14:33:44.115515",
+      "scenario_id": "PHISH_20251029_143344_2230"
+    },
+    {
+      "type": "phishing_email",
+      "content": "Security Alert: Unauthorized access detected. Verify your banking now.\n\nClick here: https://urgent-action-required.org/verify",
+      "risk_score": 0.8977615827014591,
+      "fraud_indicators": [
+        "phishing_keywords:urgent",
+        "phishing_keywords:verify",
+        "phishing_keywords:security",
+        "phishing_keywords:unauthorized"
+      ],
+      "generated_at": "2025-10-29T14:33:44.115543",
+      "scenario_id": "PHISH_20251029_143344_9977"
+    },
+    {
+      "type": "phishing_email",
+      "content": "Payment Required: Your Amazon Prime subscription expired. Update payment info.\n\nClick here: https://urgent-action-required.org/verify",
+      "risk_score": 0.7475936804526054,
+      "fraud_indicators": [
+        "phishing_keywords:urgent",
+        "phishing_keywords:verify",
+        "phishing_keywords:expired"
+      ],
+      "generated_at": "2025-10-29T14:33:44.115598",
+      "scenario_id": "PHISH_20251029_143344_8491"
+    },
+    {
+      "type": "phishing_email",
+      "content": "IMMEDIATE: URGENT: Your account has been compromised. Click here to confirm immediately.\n\nClick here: https://secure-bank-verify.com/verify",
+      "risk_score": 0.9255467543382834,
+      "fraud_indicators": [
+        "phishing_keywords:urgent",
+        "phishing_keywords:immediate",
+        "phishing_keywords:verify"
+      ],
+      "generated_at": "2025-10-29T14:33:44.115653",
+      "scenario_id": "PHISH_20251029_143344_1048"
+    },
+    {
+      "type": "phishing_email",
+      "content": "Payment Required: Your Adobe Creative subscription expired. Update payment info.\n\nClick here: https://urgent-action-required.org/verify",
+      "risk_score": 0.9335721953961753,
+      "fraud_indicators": [
+        "phishing_keywords:urgent",
+        "phishing_keywords:verify",
+        "phishing_keywords:expired"
+      ],
+      "generated_at": "2025-10-29T14:33:44.115678",
+      "scenario_id": "PHISH_20251029_143344_7757"
+    }
+  ],
+  "metadata": {
+    "scenario_type": "phishing_email",
+    "count": 10,
+    "generated_at": "2025-10-29T14:33:44.115700",
+    "version": "1.0",
+    "generator": "VOXCRYPT_Generative_AI_Interface"
+  }
+}

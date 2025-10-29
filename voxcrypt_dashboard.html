@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VOXCRYPT - Multimodal Fraud Detector</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Color Palette */
+            --color-bg-primary: #1A1A2E;
+            --color-bg-surface: #262948;
+            --color-bg-recessed: #1E203A;
+            --color-text-primary: #EAEAEA;
+            --color-text-secondary: #7A849B;
+            --color-accent-teal: #00BFA5;
+            --gradient-teal: linear-gradient(90deg, #00BFA5 0%, #00E0C0 100%);
+            --color-status-success: #2ED47A;
+            --color-status-warning: #FFB800;
+            --color-status-error: #FF4C4C;
+            --gradient-error: linear-gradient(90deg, #FF4C4C 0%, #FF6B6B 100%);
+            
+            /* Spacing */
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 1.5rem;
+            --spacing-lg: 2rem;
+            --spacing-xl: 3rem;
+            
+            /* Border Radius */
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            
+            /* Shadows */
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 15px rgba(0, 0, 0, 0.2);
+            --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.3);
+            --shadow-glow-teal: 0 0 20px rgba(0, 191, 165, 0.4);
+            --shadow-glow-error: 0 0 30px rgba(255, 76, 76, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-bg-primary);
+            color: var(--color-text-primary);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: var(--spacing-lg);
+        }
+
+        .main-container {
+            width: 100%;
+            max-width: 1400px;
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-xl);
+        }
+
+        /* Header Section */
+        .header {
+            text-align: center;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .product-name {
+            font-size: 2.5em;
+            color: var(--color-accent-teal);
+            font-weight: 700;
+            margin-bottom: var(--spacing-xs);
+            letter-spacing: -0.02em;
+        }
+
+        .main-title {
+            font-size: 2em;
+            color: var(--color-text-primary);
+            font-weight: 600;
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .subtitle {
+            font-size: 1em;
+            color: var(--color-text-secondary);
+            font-weight: 400;
+        }
+
+        /* Run Prediction Button */
+        .run-prediction-btn {
+            background: var(--gradient-teal);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: var(--radius-md);
+            font-size: 1.2em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-glow-teal);
+            margin: 0 auto var(--spacing-xl);
+            display: block;
+        }
+
+        .run-prediction-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(0, 191, 165, 0.6);
+        }
+
+        /* Main Content Layout */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: var(--spacing-lg);
+            align-items: start;
+        }
+
+        /* Card Styling */
+        .card {
+            background: var(--color-bg-surface);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-lg);
+            box-shadow: var(--shadow-md), 0 0 5px rgba(0, 191, 165, 0.1);
+            backdrop-filter: blur(5px);
+            transition: all 0.3s ease;
+        }
+
+        .card-title {
+            color: var(--color-text-primary);
+            font-weight: 600;
+            font-size: 1.25em;
+            margin-bottom: var(--spacing-md);
+        }
+
+        /* System Information Card */
+        .system-info {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .status-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--color-status-success);
+        }
+
+        .status-text {
+            color: var(--color-text-primary);
+            font-weight: 500;
+        }
+
+        .metric-value {
+            color: var(--color-accent-teal);
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        /* Input Data Card */
+        .input-section {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+        }
+
+        .input-textarea {
+            background: var(--color-bg-recessed);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-md);
+            padding: var(--spacing-md);
+            color: var(--color-text-primary);
+            font-family: inherit;
+            font-size: 1em;
+            resize: vertical;
+            min-height: 120px;
+            transition: all 0.3s ease;
+        }
+
+        .input-textarea:focus {
+            outline: none;
+            border-color: var(--color-accent-teal);
+            box-shadow: 0 0 0 2px rgba(0, 191, 165, 0.2);
+        }
+
+        .input-textarea::placeholder {
+            color: var(--color-text-secondary);
+        }
+
+        /* Toggle Switch */
+        .toggle-container {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 50px;
+            height: 24px;
+            background: var(--color-bg-recessed);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-switch.active {
+            background: var(--color-accent-teal);
+        }
+
+        .toggle-slider {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-switch.active .toggle-slider {
+            transform: translateX(26px);
+        }
+
+        .toggle-label {
+            color: var(--color-text-primary);
+            font-weight: 500;
+        }
+
+        /* Analysis Results Card */
+        .analysis-results {
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .no-data-state {
+            color: var(--color-text-secondary);
+            font-size: 1.1em;
+        }
+
+        /* Fraud Detected State */
+        .fraud-detected {
+            animation: fraudAlert 0.5s ease-in-out;
+            box-shadow: var(--shadow-glow-error), var(--shadow-md);
+        }
+
+        @keyframes fraudAlert {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        .fraud-title {
+            color: var(--color-status-error);
+            font-size: 1.8em;
+            font-weight: 700;
+            margin-bottom: var(--spacing-lg);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        /* Risk Meter */
+        .risk-meter {
+            width: 200px;
+            height: 200px;
+            position: relative;
+            margin: var(--spacing-lg) 0;
+        }
+
+        .risk-meter-bg {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, var(--color-status-error) 0deg, var(--color-status-error) 331deg, var(--color-bg-recessed) 331deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .risk-meter-inner {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: var(--color-bg-surface);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .risk-percentage {
+            font-size: 2.5em;
+            font-weight: 700;
+            color: var(--color-status-error);
+        }
+
+        .risk-label {
+            font-size: 0.9em;
+            color: var(--color-text-secondary);
+            margin-top: var(--spacing-xs);
+        }
+
+        /* Key Indicators */
+        .key-indicators {
+            margin: var(--spacing-lg) 0;
+            text-align: left;
+        }
+
+        .summary-line {
+            color: var(--color-text-primary);
+            font-weight: 600;
+            font-size: 1.1em;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .model-breakdown {
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-sm);
+        }
+
+        .model-item {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .model-name {
+            color: var(--color-text-primary);
+            font-weight: 500;
+            min-width: 100px;
+        }
+
+        .risk-tag {
+            padding: 4px 12px;
+            border-radius: var(--radius-sm);
+            font-size: 0.9em;
+            font-weight: 600;
+            color: white;
+        }
+
+        .risk-tag.high {
+            background: var(--color-status-error);
+        }
+
+        .risk-tag.medium {
+            background: var(--color-status-warning);
+        }
+
+        .risk-tag.low {
+            background: var(--color-status-success);
+        }
+
+        .recommendation {
+            color: var(--color-text-primary);
+            font-style: italic;
+            margin: var(--spacing-md) 0;
+            padding: var(--spacing-md);
+            background: var(--color-bg-recessed);
+            border-radius: var(--radius-md);
+            border-left: 4px solid var(--color-status-error);
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-lg);
+        }
+
+        .action-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1em;
+        }
+
+        .block-btn {
+            background: var(--gradient-error);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 76, 76, 0.3);
+        }
+
+        .block-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 76, 76, 0.4);
+        }
+
+        .investigate-btn {
+            background: var(--gradient-teal);
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 191, 165, 0.3);
+        }
+
+        .investigate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 191, 165, 0.4);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .product-name {
+                font-size: 2em;
+            }
+            
+            .main-title {
+                font-size: 1.5em;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+
+        /* Icons */
+        .icon {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+        }
+
+        .warning-icon {
+            color: var(--color-status-error);
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <!-- Header Section -->
+        <div class="header">
+            <div class="product-name">VOXCRYPT</div>
+            <div class="main-title">Multimodal Fraud Detector</div>
+            <div class="subtitle">Advanced AI-Powered Protection Against Text, Audio & Visual Fraud</div>
+        </div>
+
+        <!-- Run Prediction Button -->
+        <button class="run-prediction-btn" onclick="runPrediction()">
+            Run Prediction
+        </button>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- System Information Card -->
+            <div class="card system-info">
+                <div class="card-title">System Information</div>
+                
+                <div class="info-item">
+                    <div class="status-indicator"></div>
+                    <span class="status-text">VOXCRYPT v1.0</span>
+                </div>
+                
+                <div class="info-item">
+                    <div class="status-indicator"></div>
+                    <span class="status-text">Multimodal Fraud Detection System</span>
+                </div>
+                
+                <div class="info-item">
+                    <div class="status-indicator"></div>
+                    <span class="status-text">NLP Model: Loaded</span>
+                </div>
+                
+                <div class="info-item">
+                    <div class="status-indicator"></div>
+                    <span class="status-text">Audio Model: Loaded</span>
+                </div>
+                
+                <div class="info-item">
+                    <div class="status-indicator"></div>
+                    <span class="status-text">Vision Model: Loaded</span>
+                </div>
+                
+                <div class="info-item">
+                    <span class="status-text">Total Analyses:</span>
+                    <span class="metric-value" id="totalAnalyses">0</span>
+                </div>
+                
+                <div class="info-item">
+                    <span class="status-text">High-Risk Cases:</span>
+                    <span class="metric-value" id="highRiskCases">0</span>
+                </div>
+            </div>
+
+            <!-- Right Column -->
+            <div class="input-section">
+                <!-- Input Data Card -->
+                <div class="card">
+                    <div class="card-title">Input Data</div>
+                    
+                    <textarea 
+                        class="input-textarea" 
+                        placeholder="Enter transaction text for analysis..."
+                        id="transactionText"
+                    ></textarea>
+                    
+                    <div class="toggle-container">
+                        <div class="toggle-switch" id="liveAnalysisToggle" onclick="toggleLiveAnalysis()">
+                            <div class="toggle-slider"></div>
+                        </div>
+                        <span class="toggle-label">Live Analysis Mode</span>
+                    </div>
+                </div>
+
+                <!-- Analysis Results Card -->
+                <div class="card analysis-results" id="analysisResults">
+                    <div class="no-data-state">
+                        Enter transaction text and click 'Run Prediction' to see analysis results.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let isLiveAnalysisActive = false;
+        let analysisCount = 0;
+        let highRiskCount = 0;
+
+        function runPrediction() {
+            const transactionText = document.getElementById('transactionText').value;
+            
+            if (!transactionText.trim()) {
+                alert('Please enter some transaction text for analysis.');
+                return;
+            }
+
+            // Simulate analysis
+            simulateAnalysis();
+        }
+
+        function simulateAnalysis() {
+            const resultsCard = document.getElementById('analysisResults');
+            
+            // Update counters
+            analysisCount++;
+            highRiskCount++;
+            
+            document.getElementById('totalAnalyses').textContent = analysisCount;
+            document.getElementById('highRiskCases').textContent = highRiskCount;
+
+            // Show fraud detected state
+            resultsCard.innerHTML = `
+                <div class="fraud-title">
+                    <svg class="icon warning-icon" viewBox="0 0 24 24">
+                        <path d="M12 2L1 21h22L12 2zm0 3.99L19.53 19H4.47L12 5.99zM11 16h2v2h-2v-2zm0-6h2v4h-2v-4z"/>
+                    </svg>
+                    FRAUD DETECTED
+                </div>
+                
+                <div class="risk-meter">
+                    <div class="risk-meter-bg">
+                        <div class="risk-meter-inner">
+                            <div class="risk-percentage">92%</div>
+                            <div class="risk-label">Risk Score</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="key-indicators">
+                    <div class="summary-line">
+                        Summary: High Confidence of Intentional Deception
+                    </div>
+                    
+                    <div class="model-breakdown">
+                        <div class="model-item">
+                            <span class="model-name">Text Model:</span>
+                            <span class="risk-tag high">HIGH RISK</span>
+                        </div>
+                        <div class="model-item">
+                            <span class="model-name">Audio Model:</span>
+                            <span class="risk-tag medium">MEDIUM RISK</span>
+                        </div>
+                        <div class="model-item">
+                            <span class="model-name">Vision Model:</span>
+                            <span class="risk-tag low">LOW RISK</span>
+                        </div>
+                    </div>
+                    
+                    <div class="recommendation">
+                        Recommended Action: Initiate Manual Review & Lock Account
+                    </div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="action-btn block-btn" onclick="blockTransaction()">
+                        Block Transaction
+                    </button>
+                    <button class="action-btn investigate-btn" onclick="openInvestigation()">
+                        Open Full Investigation
+                    </button>
+                </div>
+            `;
+            
+            // Add fraud detected styling
+            resultsCard.classList.add('fraud-detected');
+        }
+
+        function toggleLiveAnalysis() {
+            const toggle = document.getElementById('liveAnalysisToggle');
+            isLiveAnalysisActive = !isLiveAnalysisActive;
+            
+            if (isLiveAnalysisActive) {
+                toggle.classList.add('active');
+                // Simulate live analysis updates
+                startLiveAnalysis();
+            } else {
+                toggle.classList.remove('active');
+                stopLiveAnalysis();
+            }
+        }
+
+        function startLiveAnalysis() {
+            // Simulate live analysis updates
+            console.log('Live analysis started');
+        }
+
+        function stopLiveAnalysis() {
+            console.log('Live analysis stopped');
+        }
+
+        function blockTransaction() {
+            alert('Transaction blocked! Security team has been notified.');
+        }
+
+        function openInvestigation() {
+            alert('Full investigation panel opened. Detailed analysis in progress...');
+        }
+
+        // Initialize with some sample data
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add some initial system metrics
+            document.getElementById('totalAnalyses').textContent = '0';
+            document.getElementById('highRiskCases').textContent = '0';
+        });
+    </script>
+</body>
+</html>
